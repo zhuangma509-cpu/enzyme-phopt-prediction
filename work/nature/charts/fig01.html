@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>图 1　实验流程</title><style>
+:root{--ink:#14191d;--grey:#555f63;--rule:#cbd0d1;--red:#b83924;--blue:#006a70;--sans:SansSC,sans-serif;--serif:SerifSC,serif;color:var(--ink);background:white;font:18px/1.93 var(--serif);scroll-padding-top:24px}
+.key,.note,figcaption,.caption,.flow,.refs,table{font:15px/1.75 var(--sans)}
+.flow{text-align:center;width:min(94%,650px);margin:0 auto 24px;font-size:14px}
+.flow b{font-size:16px;margin-right:.8em}
+.flow>div{position:relative}
+.flow>div+div:before{content:'↓';display:block;color:var(--grey);font-size:19px;line-height:1.35}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.flow>.paths:before{grid-column:1/3}
+.paths div{border-block:1px solid currentColor;padding:9px 0;color:var(--blue)}
+.paths div+div{color:#26518a}
+.paths span{display:block;color:var(--ink)}
+.test b{color:var(--red)}
+@media(max-width:720px){
+.flow{width:100%;font-size:13px}
+.paths{column-gap:10px}
+.paths b,.compare b{display:block;margin:0}
+}
+.flow .test:before{content:'↓';display:block;line-height:1.2;font-size:18px;color:var(--grey)}
+@media(min-width:721px),print{
+.flow{width:100%;display:grid;grid-template-columns:18fr 34fr 22fr 26fr;align-items:center}
+.flow b,.flow span{display:block;margin:0}
+.flow>.paths{display:block}
+.flow>div+div{padding-left:30px}
+.flow>div+div:before{position:absolute;content:'→';left:2px;top:50%;transform:translateY(-50%);font-size:21px}
+.paths div{border-bottom:none}
+.paths div+div{border-bottom:1px solid}
+.select,.test{position:relative}
+}
+@media screen and (max-width:720px){
+.flow .compare span+span{margin-left:1em}
+.paths div{font-size:12px}
+}
+</style><body>
+<div class="flow">
+ <div class="source"><b>氨基酸序列</b>保留未知残基 X</div>
+ <div class="paths">
+  <div><b>传统特征</b>437 维<span>部分或全部特征 · M1–M5</span></div>
+  <div><b>冻结 ESM-2</b>640 维<span>回归模型 · M6、M7</span></div>
+ </div>
+ <div class="compare"><b>联合比较</b><span>特征拼接 M8</span><span>预测加权 M9</span></div>
+ <div class="final"><div class="select"><b>验证集选模</b>锁定参数与权重</div>
+ <div class="test"><b>独立测试</b>一次评估与误差分析</div></div>
+</div>
+</body></html>

@@ -1,0 +1,36 @@
+# Local environments, credentials and generated files
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.log
+*.csv
+*.tsv
+*.fasta
+*.fa
+*.npy
+*.npz
+*.pt
+*.joblib
+*.otf
+*.ttc
+*.zip
+*.pdf
+*.png
+*.svg
+catboost_info/
+
+# Experiment directories also contain private outputs. Keep only source and fixed inputs.
+/work/**
+!/work/**/
+!/work/**/*.py
+!/work/**/*.sh
+!/work/env/requirements.txt
+!/work/esm/weights.sha256
+!/work/models/rules.json
+!/work/nature/charts/fig01.html
+/work/env/cache/
+/work/env/mpl/
+/work/env/cuda/
+/work/**/mpl/
